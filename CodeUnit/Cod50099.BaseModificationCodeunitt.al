@@ -3469,45 +3469,45 @@ codeunit 50099 BaseModificationCodeunitt
         exit(TaxAmt);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnPostItemJnlLineOnBeforeItemJnlPostLineRunWithCheck', '', false, false)]
-    local procedure LoadGSTUnitCost(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var ItemJnlLine: Record "Item Journal Line"; QtyToBeInvoiced: Decimal)
-    var
-        QtyFactor: Decimal;
-        CustomDutyAmount: Decimal;
-        PurchLineGSTAmount: Decimal;
-    begin
-        if PurchaseLine."GST Credit" = PurchaseLine."GST Credit"::"Non-Availment" then
-            //exit;
-            PurchLineGSTAmount := GSTCalculatedAmount(PurchaseLine);
-        if PurchLineGSTAmount <> 0 then
-            exit;
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnPostItemJnlLineOnBeforeItemJnlPostLineRunWithCheck', '', false, false)]
+    // local procedure LoadGSTUnitCost(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var ItemJnlLine: Record "Item Journal Line"; QtyToBeInvoiced: Decimal)
+    // var
+    //     QtyFactor: Decimal;
+    //     CustomDutyAmount: Decimal;
+    //     PurchLineGSTAmount: Decimal;
+    // begin
+    //     if PurchaseLine."GST Credit" = PurchaseLine."GST Credit"::"Non-Availment" then
+    //         //exit;
+    //         PurchLineGSTAmount := GSTCalculatedAmount(PurchaseLine);
+    //     if PurchLineGSTAmount <> 0 then
+    //         exit;
 
-        if PurchaseLine."Custom Duty Amount" = 0 then
-            exit;
+    //     if PurchaseLine."Custom Duty Amount" = 0 then
+    //         exit;
 
-        if PurchaseLine."Qty. to Invoice" <> 0 then
-            QtyFactor := QtyToBeInvoiced / PurchaseLine."Qty. to Invoice";
+    //     if PurchaseLine."Qty. to Invoice" <> 0 then
+    //         QtyFactor := QtyToBeInvoiced / PurchaseLine."Qty. to Invoice";
 
-        if PurchaseHeader."Currency Code" <> '' then
-            CustomDutyAmount := ConvertCustomDutyAmountToLCY(
-                            PurchaseHeader."Currency Code",
-                            PurchaseLine."Custom Duty Amount",
-                            PurchaseHeader."Currency Factor",
-                            PurchaseHeader."Posting Date")
-        else
-            CustomDutyAmount := PurchaseLine."Custom Duty Amount";
+    //     if PurchaseHeader."Currency Code" <> '' then
+    //         CustomDutyAmount := ConvertCustomDutyAmountToLCY(
+    //                         PurchaseHeader."Currency Code",
+    //                         PurchaseLine."Custom Duty Amount",
+    //                         PurchaseHeader."Currency Factor",
+    //                         PurchaseHeader."Posting Date")
+    //     else
+    //         CustomDutyAmount := PurchaseLine."Custom Duty Amount";
 
-        if (PurchaseHeader."GST Vendor Type" in
-            [PurchaseHeader."GST Vendor Type"::SEZ, PurchaseHeader."GST Vendor Type"::Import]) and
-            (CustomDutyAmount <> 0) and (PurchaseLine."Qty. to Invoice" <> 0) then
-            ItemJnlLine.Amount := ItemJnlLine.Amount + CustomDutyAmount / PurchaseLine."Qty. to Invoice" * ItemJnlLine."Invoiced Quantity";
+    //     if (PurchaseHeader."GST Vendor Type" in
+    //         [PurchaseHeader."GST Vendor Type"::SEZ, PurchaseHeader."GST Vendor Type"::Import]) and
+    //         (CustomDutyAmount <> 0) and (PurchaseLine."Qty. to Invoice" <> 0) then
+    //         ItemJnlLine.Amount := ItemJnlLine.Amount + CustomDutyAmount / PurchaseLine."Qty. to Invoice" * ItemJnlLine."Invoiced Quantity";
 
-        if QtyToBeInvoiced <> 0 then
-            ItemJnlLine."Unit Cost" := ItemJnlLine."Unit Cost" + ((CustomDutyAmount) * QtyFactor / QtyToBeInvoiced)
-        else
-            if (PurchaseLine."Qty. to Receive" > PurchaseLine."Qty. to Invoice") and (PurchaseLine."Qty. to Invoice" <> 0) and PurchaseHeader.Invoice then
-                ItemJnlLine."Unit Cost" := ItemJnlLine."Unit Cost" + ((CustomDutyAmount) * QtyFactor / PurchaseLine."Qty. to Invoice");
-    end;
+    //     if QtyToBeInvoiced <> 0 then
+    //         ItemJnlLine."Unit Cost" := ItemJnlLine."Unit Cost" + ((CustomDutyAmount) * QtyFactor / QtyToBeInvoiced)
+    //     else
+    //         if (PurchaseLine."Qty. to Receive" > PurchaseLine."Qty. to Invoice") and (PurchaseLine."Qty. to Invoice" <> 0) and PurchaseHeader.Invoice then
+    //             ItemJnlLine."Unit Cost" := ItemJnlLine."Unit Cost" + ((CustomDutyAmount) * QtyFactor / PurchaseLine."Qty. to Invoice");
+    // end;
 
 
 
